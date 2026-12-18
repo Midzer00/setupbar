@@ -1,0 +1,28 @@
+# Build output
+.build/
+build/
+DerivedData/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.dmg
+
+# Signing material and secrets: never commit these
+.signing/
+*.p12
+*.pem
+*.pk8
+*.key
+*.keychain-db
+*.mobileprovision
+.env
+.env.*
+
+# macOS
+.DS_Store
+._*
+
+# Editors and tools
+.vscode/
+.idea/
+.claude/

@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The package requires macOS 26, so it needs the macOS 26 SDK (Xcode 26+).
+        # macos-26: Apple silicon, Xcode 26.x by default (oldest supported toolchain).
+        # xcode-27: Apple silicon, Xcode 27 (the toolchain releases are built with).
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: spm-${{ matrix.runner }}-${{ hashFiles('Package.resolved') }}
+          restore-keys: spm-${{ matrix.runner }}-
+
+      - name: Build (release)
+        run: swift build -c release
+
+  localization:
+    name: Localization up to date
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate English strings
+        run: ./tools/l10n/generate.sh
+
+      - name: Check the committed strings file
+        run: |
+          if ! git diff --exit-code -- Resources/en.lproj/Localizable.strings; then
+            echo "::error::Resources/en.lproj/Localizable.strings is out of date. Run ./tools/l10n/generate.sh and commit the result."
+            exit 1
+          fi

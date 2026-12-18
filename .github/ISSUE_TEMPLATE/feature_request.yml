@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an idea or an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SetupBar tries to stay small and focused on monitor, KVM, audio, scrolling and battery
+        setups. Describing the problem you have helps more than describing a specific solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: Every time I switch my KVM, I have to…
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like SetupBar to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've tried
+      description: Workarounds, or other apps that do this today.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup (optional)
+      description: Mac model, macOS version, monitors and KVM, if it's relevant.

@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in SetupBar doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Monitor and KVM setups vary a lot, so the details below really matter.
+        Security issues: please don't file them here, see SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Switch the KVM to the Mac
+        2. Open the menu bar panel
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: SetupBar version
+      description: Shown in the app window under General → About.
+      placeholder: e.g. 2.2.4
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac.
+      placeholder: e.g. macOS 26.2 (25C56)
+    validations:
+      required: true
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model
+      placeholder: e.g. MacBook Pro 14" M3 Pro, 2023
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Monitor / KVM setup
+      description: |
+        Monitor make and model, how each one is connected (HDMI, DisplayPort, USB-C / Thunderbolt,
+        through a dock or adapter), and the KVM switch model if you use one.
+      placeholder: |
+        - Dell U2723QE over USB-C, directly
+        - LG 27GP850 over HDMI through a TESmart HKD202 KVM
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics log
+      description: |
+        Attach or paste `~/Library/Logs/SetupBar/diagnostics.log` (in Finder: Go → Go to Folder…,
+        then paste the path). It records display changes and monitor names, nothing personal, but skim
+        it before posting. If the file is large, the part around the time of the problem is enough.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, a screen recording, other apps that touch displays, audio, scrolling or charging (BetterDisplay, MonitorControl, AlDente, Mos, SoundSource…).
