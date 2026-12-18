@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// A named set of settings applied when its monitor shows up (i.e. the KVM switched to this Mac).
@@ -210,8 +211,14 @@ final class AutomationManager: ObservableObject {
         display.selectedID = target.id
 
         if let modeID = profile.modeID, display.currentModeID != modeID {
-            display.loadModes()
-            display.setMode(id: modeID, on: target.id)
+            // A mirror copy shows another display's picture at that display's resolution, so the
+            // monitor's own mode can't be set; it applies again once the desktop is extended.
+            if CGDisplayMirrorsDisplay(target.id) != kCGNullDirectDisplay {
+                Diagnostics.log("profile: #\(target.id) mirrors another display, resolution skipped")
+            } else {
+                display.loadModes()
+                display.setMode(id: modeID, on: target.id)
+            }
         }
         if let b = profile.brightness {
             // DDC may still be waking up; write twice to be safe.
